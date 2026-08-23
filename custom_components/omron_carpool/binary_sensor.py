@@ -33,16 +33,28 @@ class _Desc(BinarySensorEntityDescription):
     is_on_fn: object = None
 
 
-_SENSORS = (
-    # PHL/IRProtect: computed exactly as `omron-carpool.py` computes it
-    # (AND-reduce of the 4 photoelectric-beam bits, motors both idle) --
-    # reused as-is, not reinterpreted.
+def _phl_bit(index: int):
+    return lambda raw: raw.get("PHL", [1, 1, 1, 1])[index] == 0
+
+
+# 4 individual infrared/photoelectric beam sensors -- matches
+# HomePanel's own frontend widget (src/app/hp.status/hp.state/
+# hp.state.door.ts), which renders `status.PHL` as 4 separate
+# green(1)/red(0) dots rather than a single combined flag. The earlier
+# single `IRProtect` AND-reduce (kept in `state.raw` for parity, just not
+# surfaced as its own entity anymore) was never actually shown anywhere
+# in HomePanel's own UI -- these 4 are the real reference behavior.
+_PHL_SENSORS = tuple(
     _Desc(
-        key="IRProtect",
-        translation_key="infrared_protection",
-        device_class=BinarySensorDeviceClass.SAFETY,
-        is_on_fn=lambda raw: bool(raw.get("IRProtect")),
-    ),
+        key=f"PHL_{i + 1}",
+        translation_key=f"infrared_beam_{i + 1}",
+        device_class=BinarySensorDeviceClass.PROBLEM,
+        is_on_fn=_phl_bit(i),
+    )
+    for i in range(4)
+)
+
+_SENSORS = _PHL_SENSORS + (
     # error_status: 0 = no error (see coordinator._ERROR_CODE_MAP for the
     # 1-12 fault codes this mirrors).
     _Desc(

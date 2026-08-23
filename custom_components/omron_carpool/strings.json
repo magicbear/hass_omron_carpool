@@ -27,7 +27,10 @@
       "reset": { "name": "Reset" }
     },
     "binary_sensor": {
-      "infrared_protection": { "name": "Infrared protection" },
+      "infrared_beam_1": { "name": "Infrared beam 1" },
+      "infrared_beam_2": { "name": "Infrared beam 2" },
+      "infrared_beam_3": { "name": "Infrared beam 3" },
+      "infrared_beam_4": { "name": "Infrared beam 4" },
       "fault": { "name": "Fault" },
       "heat_relay_tripped": { "name": "Thermal relay tripped" },
       "emergency_stop": { "name": "Emergency stop" },

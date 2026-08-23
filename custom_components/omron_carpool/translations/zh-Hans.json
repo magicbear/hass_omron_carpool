@@ -27,7 +27,10 @@
       "reset": { "name": "复位" }
     },
     "binary_sensor": {
-      "infrared_protection": { "name": "红外保护" },
+      "infrared_beam_1": { "name": "红外光电 1" },
+      "infrared_beam_2": { "name": "红外光电 2" },
+      "infrared_beam_3": { "name": "红外光电 3" },
+      "infrared_beam_4": { "name": "红外光电 4" },
       "fault": { "name": "故障" },
       "heat_relay_tripped": { "name": "热继电器动作" },
       "emergency_stop": { "name": "应急开关" },
