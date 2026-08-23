@@ -25,6 +25,20 @@
       "force_open": { "name": "强制开" },
       "force_close": { "name": "强制关" },
       "reset": { "name": "复位" }
+    },
+    "binary_sensor": {
+      "infrared_protection": { "name": "红外保护" },
+      "fault": { "name": "故障" },
+      "heat_relay_tripped": { "name": "热继电器动作" },
+      "emergency_stop": { "name": "应急开关" },
+      "chain_slack": { "name": "松链检测" },
+      "limit_switch_protection": { "name": "上下限位保护" },
+      "phase_protection": { "name": "相序保护" },
+      "warning_light": { "name": "警示灯" },
+      "warning_sound": { "name": "警示音" }
+    },
+    "sensor": {
+      "error_status": { "name": "错误状态" }
     }
   }
 }

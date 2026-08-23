@@ -25,6 +25,20 @@
       "force_open": { "name": "Force open" },
       "force_close": { "name": "Force close" },
       "reset": { "name": "Reset" }
+    },
+    "binary_sensor": {
+      "infrared_protection": { "name": "Infrared protection" },
+      "fault": { "name": "Fault" },
+      "heat_relay_tripped": { "name": "Thermal relay tripped" },
+      "emergency_stop": { "name": "Emergency stop" },
+      "chain_slack": { "name": "Chain slack" },
+      "limit_switch_protection": { "name": "Limit switch protection" },
+      "phase_protection": { "name": "Phase protection" },
+      "warning_light": { "name": "Warning light" },
+      "warning_sound": { "name": "Warning sound" }
+    },
+    "sensor": {
+      "error_status": { "name": "Error status" }
     }
   }
 }

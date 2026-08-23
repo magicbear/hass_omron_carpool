@@ -9,7 +9,7 @@ from homeassistant.exceptions import ConfigEntryNotReady
 from .const import DOMAIN
 from .coordinator import OmronCarpoolCoordinator
 
-PLATFORMS = [Platform.COVER, Platform.BUTTON]
+PLATFORMS = [Platform.COVER, Platform.BUTTON, Platform.BINARY_SENSOR, Platform.SENSOR]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
