@@ -1,0 +1,13 @@
+{
+  "domain": "omron_carpool",
+  "name": "Omron HostLink Carpool Door",
+  "codeowners": ["@magicbear"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/magicbear/hass_omron_carpool",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/magicbear/hass_omron_carpool/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

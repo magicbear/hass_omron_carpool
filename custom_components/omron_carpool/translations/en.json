@@ -1,0 +1,30 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Omron HostLink Carpool Door",
+        "description": "Connect directly to the PLC controlling a mechanical car-lift/parking-platform door over HostLink (TCP, port 23 by default).",
+        "data": {
+          "name": "Name",
+          "host": "PLC host/IP",
+          "port": "PLC port"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not open a TCP connection to that host/port.",
+      "no_response": "Connected, but the PLC did not respond to a HostLink test frame.",
+      "unexpected_response": "Connected, but the response did not match the HostLink test frame -- is this really an Omron PLC?"
+    },
+    "abort": {
+      "already_configured": "This host/port is already configured."
+    }
+  },
+  "entity": {
+    "button": {
+      "force_open": { "name": "Force open" },
+      "force_close": { "name": "Force close" },
+      "reset": { "name": "Reset" }
+    }
+  }
+}
